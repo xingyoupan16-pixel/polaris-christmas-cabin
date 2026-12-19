@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+ <Product Id="{D8F85418-30C8-461E-BC6A-A4395BD13406}" Name="北辰号 · 圣诞夜航" Language="2052" Codepage="936" Version="4.0.0" Manufacturer="北辰号" UpgradeCode="{92CC4736-7340-4088-8A03-6306B14BDD94}">
+  <Package Id="*" InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" SummaryCodepage="936" Description="北辰号 · 圣诞夜航（离线版）" />
+  <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+  <MajorUpgrade DowngradeErrorMessage="这台电脑上已经有更新版本的北辰号。"/>
+  <Icon Id="NorthStar.ico" SourceFile="stage\icons\polaris.ico"/>
+  <Property Id="ARPPRODUCTICON" Value="NorthStar.ico"/>
+  <Property Id="ARPCOMMENTS" Value="离线 3D 船舱，内含原创音乐盒和同一局域网内的手机直连工具。"/>
+  <Property Id="MSIFASTINSTALL" Value="2"/>
+  <Directory Id="TARGETDIR" Name="SourceDir">
+    <Directory Id="LocalAppDataFolder">
+      <Directory Id="InstallHome" Name="PolarisNightApp">
+       <Component Id="Flight" Win64="yes" Guid="{DB4E4572-CB38-4BC3-8605-0FF42785ACC1}">
+        <File Id="PolarisExe" Source="stage\win\Polaris.exe"/>
+        <File Id="LinkExe" Source="stage\win\PhoneLink.exe"/>
+        <File Id="Game" Source="stage\win\Cabin.html"/>
+        <File Id="Core" Source="stage\win\Microsoft.Web.WebView2.Core.dll"/>
+        <File Id="Net" Source="stage\win\Microsoft.Web.WebView2.WinForms.dll"/>
+        <File Id="Loader" Source="stage\win\WebView2Loader.dll"/>
+        <File Id="Lic" Source="stage\win\LICENSE.txt"/>
+        <File Id="Notice" Source="stage\win\NOTICE.txt"/>
+        <RegistryValue Root="HKCU" Key="Software\PolarisNight\Christmas" Name="Build" Type="string" Value="[ProductVersion]" KeyPath="yes"/>
+        <RemoveFolder Id="EmptyGameFolder" On="uninstall"/>
+       </Component>
+      </Directory>
+    </Directory>
+    <Directory Id="ProgramMenuFolder">
+     <Directory Id="StarFolder" Name="北辰号">
+      <Component Id="StartShortcuts" Guid="{2F054FC8-30C3-46C6-97D9-DBF1EBC10A51}" Win64="yes">
+       <Shortcut Id="GameLink" Name="北辰号" Description="圣诞夜航 · 离线游玩" Target="[InstallHome]Polaris.exe" WorkingDirectory="InstallHome" Icon="NorthStar.ico"/>
+       <Shortcut Id="WifiLink" Name="北辰号手机直连" Description="在同一局域网生成临时链接和二维码" Target="[InstallHome]PhoneLink.exe" WorkingDirectory="InstallHome" Icon="NorthStar.ico"/>
+       <RemoveFolder Id="RemoveStart" On="uninstall"/>
+       <RegistryValue Root="HKCU" Key="Software\PolarisNight\Christmas" Name="Start" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+     </Directory>
+    </Directory>
+    <Directory Id="DesktopFolder">
+     <Component Id="DesktopLink" Guid="{565091C1-A58A-4F6C-8DF3-3A68670B141F}" Win64="yes">
+      <Shortcut Id="Desk" Name="北辰号" Target="[InstallHome]Polaris.exe" Description="进入圣诞船舱" WorkingDirectory="InstallHome" Icon="NorthStar.ico"/>
+      <RegistryValue Root="HKCU" Key="Software\PolarisNight\Christmas" Name="Desk" Type="integer" Value="1" KeyPath="yes"/>
+     </Component>
+    </Directory>
+  </Directory>
+  <Feature Id="Polaris" Title="北辰号" Level="1" Display="hidden">
+   <ComponentRef Id="Flight"/><ComponentRef Id="StartShortcuts"/><ComponentRef Id="DesktopLink"/>
+  </Feature>
+  <Binary Id="Space" SourceFile="stage\Banner.bmp"/>
+  <CustomAction Id="PlayNow" FileKey="PolarisExe" ExeCommand="" Execute="immediate" Return="asyncNoWait" Impersonate="yes"/>
+  <Property Id="DefaultUIFont" Value="BodyFont" />
+  <UIRef Id="WixUI_Common"/>
+  <UI>
+   <DialogRef Id="ErrorDlg"/>
+   <DialogRef Id="FilesInUse"/>
+   <DialogRef Id="MsiRMFilesInUse"/>
+   <DialogRef Id="FatalError"/>
+   <DialogRef Id="UserExit"/>
+   <TextStyle Id="WixUI_Font_Normal" FaceName="Microsoft YaHei UI" Size="9"/>
+   <TextStyle Id="WixUI_Font_Bigger" FaceName="Microsoft YaHei UI" Size="10" Bold="yes"/>
+   <TextStyle Id="WixUI_Font_Title" FaceName="Microsoft YaHei UI" Size="11" Bold="yes"/>
+   <TextStyle Id="BodyFont" FaceName="Microsoft YaHei UI" Size="9"/>
+   <TextStyle Id="Heading" FaceName="Microsoft YaHei UI" Size="12" Bold="yes"/>
+   <Dialog Id="Embark" Width="406" Height="287" Title="北辰号 · 圣诞夜航">
+    <Control Id="Hero" Type="Bitmap" X="0" Y="0" Width="406" Height="149" TabSkip="yes" Text="Space"/>
+    <Control Id="Title" Type="Text" X="18" Y="160" Width="367" Height="21" Transparent="yes" Text="{\Heading}安装北辰号"/>
+    <Control Id="Labels" Type="Text" X="18" Y="188" Width="369" Height="37" Text="游戏和配乐保存在这台电脑上。安装后双击桌面的「北辰号」即可游玩。&#13;&#10;在游戏中点问号，再点「手机直连」，可以生成局域网链接。"/>
+    <Control Id="Size" Type="Text" X="18" Y="224" Width="365" Height="18" Text="约 18 MB    /    仅为当前用户安装    /    无需联网"/>
+    <Control Id="Line" Type="Line" X="0" Y="245" Width="406" Height="0"/>
+    <Control Id="Next" Type="PushButton" X="205" Y="254" Width="100" Height="23" Default="yes" Text="安装">
+     <Publish Event="EndDialog" Value="Return">1</Publish>
+    </Control>
+    <Control Id="Cancel" Type="PushButton" X="314" Y="254" Width="74" Height="23" Cancel="yes" Text="取消">
+     <Publish Event="EndDialog" Value="Exit">1</Publish>
+    </Control>
+   </Dialog>
+   <Dialog Id="Maintain" Width="406" Height="272" Title="北辰号 · 管理">
+    <Control Id="Hero" Type="Bitmap" X="0" Y="0" Width="406" Height="149" TabSkip="yes" Text="Space"/>
+    <Control Id="Title" Type="Text" X="18" Y="163" Width="370" Height="21" Text="{\Heading}这台电脑已经安装了北辰号。"/>
+    <Control Id="Explain" Type="Text" X="18" Y="191" Width="370" Height="36" Text="修复会恢复应用文件和快捷方式。卸载前请退出游戏和直连窗口。&#13;&#10;你保存到其他文件夹的照片会保留。"/>
+    <Control Id="Repair" Type="PushButton" X="107" Y="233" Width="87" Height="23" Text="修复">
+      <Publish Event="ReinstallMode" Value="amus" Order="1">1</Publish>
+      <Publish Event="Reinstall" Value="ALL" Order="2">1</Publish>
+      <Publish Event="EndDialog" Value="Return" Order="3">1</Publish>
+    </Control>
+    <Control Id="Delete" Type="PushButton" X="204" Y="233" Width="87" Height="23" Text="卸载">
+     <Publish Event="Remove" Value="ALL" Order="1">1</Publish>
+     <Publish Event="EndDialog" Value="Return" Order="2">1</Publish>
+    </Control>
+    <Control Id="Cancel" Type="PushButton" X="301" Y="233" Width="87" Height="23" Default="yes" Cancel="yes" Text="取消">
+     <Publish Event="EndDialog" Value="Exit">1</Publish>
+    </Control>
+   </Dialog>
+   <Dialog Id="Travel" Width="406" Height="229" Title="北辰号 · 圣诞夜航" Modeless="yes">
+    <Control Id="Hero" Type="Bitmap" X="0" Y="0" Width="406" Height="149" TabSkip="yes" Text="Space"/>
+    <Control Id="ProgressLabel" Type="Text" X="20" Y="167" Width="358" Height="21" TabSkip="no" Text="正在处理应用文件，请稍候…"/>
+    <Control Id="Progress" Type="ProgressBar" X="20" Y="192" Width="366" Height="12" ProgressBlocks="no">
+     <Subscribe Event="SetProgress" Attribute="Progress" />
+    </Control>
+   </Dialog>
+   <Dialog Id="Arrived" Width="406" Height="254" Title="北辰号 · 圣诞夜航">
+    <Control Id="Hero" Type="Bitmap" X="0" Y="0" Width="406" Height="149" TabSkip="yes" Text="Space"/>
+    <Control Id="Title" Type="Text" X="18" Y="161" Width="368" Height="21" Text="{\Heading}欢迎登上北辰号">
+     <Condition Action="hide">Installed OR REMOVE</Condition>
+    </Control>
+    <Control Id="Hint" Type="Text" X="18" Y="188" Width="372" Height="21" Text="拖动环视，用 WASD 移动。点开第一份礼物，听听窗边的唱片。">
+     <Condition Action="hide">Installed OR REMOVE</Condition>
+    </Control>
+    <Control Id="Finish" Type="Text" X="18" Y="170" Width="368" Height="28" Text="{\Heading}操作已完成。" Hidden="yes">
+     <Condition Action="show">Installed OR REMOVE</Condition>
+    </Control>
+    <Control Id="Play" Type="PushButton" X="205" Y="218" Width="100" Height="23" Text="开始游玩">
+     <Condition Action="hide">Installed OR REMOVE</Condition>
+     <Publish Event="DoAction" Value="PlayNow" Order="1">1</Publish>
+     <Publish Event="EndDialog" Value="Return" Order="2">1</Publish>
+    </Control>
+    <Control Id="Exit" Type="PushButton" X="314" Y="218" Width="74" Height="23" Default="yes" Cancel="yes" Text="完成">
+     <Publish Event="EndDialog" Value="Return">1</Publish>
+    </Control>
+   </Dialog>
+   <Dialog Id="Extracted" Width="308" Height="102" Title="北辰号">
+    <Control Id="Result" Type="Text" X="15" Y="20" Width="269" Height="30" Text="文件已解包。"/>
+    <Control Id="Close" Type="PushButton" X="205" Y="62" Width="85" Height="22" Default="yes" Cancel="yes" Text="完成">
+     <Publish Event="EndDialog" Value="Return">1</Publish>
+    </Control>
+   </Dialog>
+   <AdminUISequence>
+    <Show Dialog="Extracted" OnExit="success">1</Show>
+   </AdminUISequence>
+   <InstallUISequence>
+    <Show Dialog="Embark" After="CostFinalize">NOT Installed AND NOT PATCH</Show>
+    <Show Dialog="Maintain" After="Embark">Installed AND NOT (REMOVE OR REINSTALL OR PATCH)</Show>
+    <Show Dialog="Travel" Before="ExecuteAction">1</Show>
+    <Show Dialog="Arrived" OnExit="success">1</Show>
+   </InstallUISequence>
+  </UI>
+ </Product>
+</Wix>

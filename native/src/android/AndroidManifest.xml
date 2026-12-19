@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.polaris.christmasflight" android:versionCode="400" android:versionName="4.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
+  <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
+  <application android:label="北辰号" android:icon="@mipmap/polaris" android:roundIcon="@mipmap/polaris"
+      android:theme="@style/Polaris" android:hardwareAccelerated="true" android:usesCleartextTraffic="false"
+      android:allowBackup="false" android:enableOnBackInvokedCallback="true" android:supportsRtl="true">
+    <activity android:name=".CabinActivity" android:exported="true"
+        android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density|navigation|colorMode"
+        android:screenOrientation="sensorLandscape" android:resizeableActivity="true"
+        android:launchMode="singleTop" android:windowSoftInputMode="adjustNothing">
+       <intent-filter>
+         <action android:name="android.intent.action.MAIN" />
+         <category android:name="android.intent.category.LAUNCHER" />
+       </intent-filter>
+    </activity>
+  </application>
+</manifest>

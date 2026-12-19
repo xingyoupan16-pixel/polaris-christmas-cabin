@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="一艘住着小猫和五份惊喜的飞船。点点圣诞树、掀开被子，等驯鹿从地球前飞过。"/>
+<meta name="theme-color" content="#110f17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="北辰号">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="no-referrer">
+<title>北辰号 · 圣诞夜航</title>
+<style>/* STYLE */</style></head>
+<body>
+<div id="stage">
+<canvas id="view" aria-label="圣诞飞船三维场景，按问号查看操作" tabindex="0"></canvas><div id="veil"></div>
+<div id="hud">
+<header>
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18.2" opacity=".7"/><path d="M24 0Q26 21 45 24Q26 26 24 48Q21 26 3 24Q21 21 24 0Z" fill="currentColor" stroke="none"/><path d="M11 11L15 15M33 33L37 37M11 37L15 33M33 15L37 11"/><circle cx="24" cy="24" r="2.6" fill="#714326" stroke="none"/></svg>
+<div><small>POLARIS <i>/</i> CHRISTMAS ORBIT</small><strong>北辰号<i> · 圣诞夜航</i></strong></div></div>
+<nav>
+<button id="tour" title="自动漫游 (T)" aria-label="自动漫游" data-icon="play"><span>漫游</span></button>
+<button id="gravity" title="切换失重 (G)" aria-label="切换失重" data-icon="gravity"><span>失重</span></button>
+<button id="exit" title="出舱或回舱 (E)" aria-label="出舱" data-icon="space"><span>出舱</span></button>
+<div class="icons">
+<button id="music" data-icon="music" aria-label="唱片机" aria-expanded="false" title="唱片机 · 按 M 切换静音"></button>
+<button id="fullscreen" data-icon="expand" aria-label="全屏" title="全屏 (F)"></button>
+<button id="guide" data-icon="help" aria-label="操作指南、画质和重置" title="操作指南、画质和重置 (?)"></button>
+</div></nav></header>
+<div id="reticle"></div><output id="fps" hidden>·· FPS</output>
+<div id="mark" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<div id="counter"><button id="collectionButton" class="countbox" data-icon="present" aria-label="去看五份礼物" title="去看五份礼物"><span id="amount">0 / 5</span></button><button id="letter" data-icon="mail" title="查看圣诞来信">来信</button></div>
+<div id="hints"><span id="hint"></span></div>
+<div id="stick"><div id="nub"></div></div>
+<div id="vertical"><button id="up" aria-label="上升">↑</button><button id="down" aria-label="下降">↓</button></div>
+<div id="hotkeys"><button id="explore" data-icon="compass" aria-label="探索船舱" title="切换视角 (V)">探索</button><button id="snap" data-icon="camera" aria-label="保存场景截图" title="保存无界面截图 (P)"></button><button id="reset" data-icon="reset" title="重新开始 (R)" aria-label="重新开始"></button></div>
+<div id="flight"><span></span></div>
+</div>
+<section id="collection" hidden aria-label="圣诞玩偶收藏">
+ <div id="spin" aria-label="左右滑动旋转玩偶"></div>
+ <div class="cabinetLabel">POLARIS　·　CHRISTMAS ORBIT</div>
+ <button id="leaveCollection" data-icon="close" aria-label="回到船舱">回到船舱</button>
+ <div class="turnHelp">‹　左右滑动，旋转玩偶　›</div>
+ <div class="caption">
+  <div class="catalog">圣诞乘客 <i></i><span id="modelNumber"></span></div>
+  <div id="modelCopy" aria-live="polite"><h1 id="modelTitle"></h1><div id="modelSubtitle"></div><p id="modelText"></p></div>
+  <div id="stubs" aria-label="切换已拆开的礼物"></div>
+ </div>
+</section>
+<button id="restore">恢复界面</button>
+<dialog id="exploreMenu"><button class="close" data-icon="close" aria-label="关闭"></button>
+<div class="eyebrow">POLARIS　/　12 · 25</div>
+<h1>想去哪里？</h1>
+<div class="spots"><button data-spot="tree"><b>圣诞树</b><span>点星星换灯色</span></button>
+<button data-spot="socks"><b>圣诞袜</b><span>让彩带飞起来</span></button>
+<button data-spot="bed"><b>床边</b><span>翻开被子</span></button>
+<button data-spot="toys"><b>玩具桌</b><span>打开立体书</span></button>
+<button data-spot="cat"><b>窗台</b><span>摸摸小猫</span></button>
+<button data-spot="window"><b>雪橇</b><span>等圣诞老人</span></button>
+<button data-spot="fire"><b>壁炉</b><span>添一把火</span></button>
+<button data-spot="home"><b>船舱入口</b><span>回到礼物旁</span></button></div></dialog>
+<aside id="deck" hidden aria-label="唱片机">
+ <div class="now"><div class="vinyl" aria-hidden="true"></div><div class="tuneName"><small id="artist">MUSIC BOX　/　01</small><strong id="trackName">星夜小调</strong></div>
+ <button id="minimize" data-icon="close" aria-label="收起唱片机"></button></div>
+ <div id="mixrow"><button id="silence" aria-label="暂停" title="播放或暂停">Ⅱ</button><label for="level">音量</label><input id="level" type="range" min="0" max="100" value="62"><output id="levelText">62%</output></div>
+ <div class="line tracks"><button id="record" hidden>唱片</button><button id="goOffline">音乐盒</button><label for="songFile" id="localTrack">本机音乐<input type="file" hidden id="songFile" accept="audio/*,.mp3,.flac,.m4a,.aac,.wav,.ogg"></label></div>
+ <span id="musicNotice" role="status">轻点播放，听一段舷窗边的音乐。</span>
+</aside>
+<dialog id="info">
+<button class="close" data-icon="close" aria-label="关闭"></button>
+<div class="eyebrow">POLARIS　 / 　01</div><h1>登舱手册</h1>
+<p>树下藏着五份礼物。拆完它们，收一封从地球寄来的信。</p>
+<div class="settings"><label>画质 <select id="quality"><option value="auto">自动</option><option value="fine">精细</option><option value="fast">流畅</option></select></label><button id="rendermode">切换画幅</button><button id="home">返回起点</button></div>
+<div class="settings miniSettings"><button id="showFPS" aria-pressed="false">显示帧率</button><button id="tracks">唱片机</button><button id="goPlace">探索船舱</button><button id="share" hidden>分享给朋友</button></div><p id="copied" hidden role="status"></p>
+<div class="how">
+<div><b>探索船舱</b><span>横放手机，左手推摇杆，右手滑动转头。轻点拆礼物，按住可以拖动玩偶。点礼物计数看近景。电脑用 WASD 移动，Shift 快走，C 蹲下。</span></div>
+<div><b>寻找惊喜</b><span>点「探索」或按 V 直达各处。点树顶换灯色、点袜子放彩带、拍拍小猫、翻开被子。玩具桌上有四个机关。</span></div>
+<div><b>去看地球</b><span>轻点舷窗召唤雪橇。点出舱按钮或按 E 出舱，拖动绕飞船旋转，滚轮或双指缩放。WASD 自由飞行，Q / Z 升降，E 回舱。</span></div>
+<div class="pcOnly"><b>快捷操作</b><span>G 失重　 T 自动漫游　 M 声音　 P 拍照　 F 全屏　 H 隐藏界面　 R 重置　 Esc 退出当前操作</span></div>
+<div><b>唱片机</b><span>首次触碰场景就能听到《星夜小调》。点音符调整音量、暂停或选择本机歌曲。按 M 或点房间里的唱片机也可以暂停和继续。</span></div>
+</div>
+<details><summary>作品信息与素材署名</summary><p>北辰号 · 圣诞夜航　/　原创交互场景、程序建模与音效。背景音乐《星夜小调》由 Web Audio 实时演奏。场景由 Three.js 渲染，电脑版可使用 Spark 高斯粒子。地球昼夜、云层、月球和银河贴图来自 <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a>，采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>，用于动态光照、混合和调色。木材贴图来自 Poly Haven 的 <a href="https://polyhaven.com/a/dark_wood" target="_blank" rel="noopener noreferrer">Dark Wood</a> 与 <a href="https://polyhaven.com/a/wood_table_001" target="_blank" rel="noopener noreferrer">Wood Table 001</a>（CC0）。</p></details>
+<button class="primary close">继续探索</button>
+</dialog>
+<dialog id="note"><button class="close" data-icon="close" aria-label="收起便笺"></button><div class="eyebrow">POLARIS　 / 　便笺</div><h1>值班员的秘密</h1><p>今晚的邮件藏在树下的五个礼盒里。等最后一个蝴蝶结松开，记得查看左下角的信封。</p><p>还有，试试在打开礼物之前开启失重。</p><button class="primary close">去树下看看</button></dialog>
+<dialog id="postcard"><button class="close" data-icon="close" aria-label="收起信件"></button>
+<div class="eyebrow">EARTH　 → 　POLARIS</div><div class="stamp">✧</div>
+<h1>寄给星空里的你</h1><p>我把一盏灯留在了窗前。<br>从你那里看，它也许只有一颗星那么亮。</p><p>等你路过这颗蓝色星球，<br>记得往家的方向看一眼。</p><p>圣诞快乐，愿你一路都有光。</p><div class="sign">地球来信　·　12 月 25 日</div>
+<button class="primary close">收好这封信</button></dialog>
+<dialog id="memory"><button class="close" data-icon="close" aria-label="收起照片"></button>
+ <div class="eyebrow">POLARIS　 /　12 · 25</div><h1>一张太空合照</h1><img alt="藏在被子下的照片" id="memoImage">
+ <p>失重的那一刻，大家都在笑。</p><button class="primary close">收好照片</button></dialog>
+<dialog id="again"><h1>重新开始这段旅程？</h1><p>所有礼物会重新包好，房间和视角也会恢复原样。</p><div class="settings"><button class="close">继续玩</button><button class="primary" id="confirm">重新开始</button></div></dialog>
+<dialog id="photo"><button class="close" data-icon="close" aria-label="关闭照片"></button><h1>舷窗明信片</h1><img alt="刚刚拍下的画面" id="shot"><a class="primary" id="save" download="北辰号-星夜.jpg">保存照片</a></dialog>
+<div id="load"><div class="star">✧</div><strong>北辰号 · 圣诞夜航</strong><div class="loader"><div id="loadbar"></div></div><small id="turn">向左横放手机，开始这趟星空旅程</small><span id="loadmsg">正在点亮船舱</span></div>
+<noscript>请启用 JavaScript 后用 Chrome 或 Edge 打开此文件。</noscript>
+</div>
+<!-- LICENSES -->
+<!-- APP -->
+</body></html>

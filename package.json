@@ -1,0 +1,22 @@
+{
+  "name": "polaris-christmas-cabin",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node native/src/buildgame.cjs",
+    "test": "node scripts/check.cjs",
+    "xcode": "python native/src/xcode.py"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "@sparkjsdev/spark": "2.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
